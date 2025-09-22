@@ -1,0 +1,504 @@
+{% extends 'base.html' %}
+
+{% block title %}خانه - تست شخصیت‌شناسی MBTI{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <div class="hero-content slide-up">
+                <h1 class="display-4 fw-bold mb-4">
+                    <span class="text-gradient">کشف شخصیت واقعی خود</span>
+                </h1>
+                <p class="lead mb-4 text-muted">
+                    با استفاده از تست علمی MBTI، شخصیت خود را بهتر بشناسید و مسیر زندگی‌تان را با اطمینان بیشتری طی کنید.
+                </p>
+                <div class="hero-stats mb-4">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="stat-item">
+                                <h3 class="fw-bold text-primary">16</h3>
+                                <p class="small text-muted">نوع شخصیت</p>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-item">
+                                <h3 class="fw-bold text-success">10</h3>
+                                <p class="small text-muted">سوال علمی</p>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-item">
+                                <h3 class="fw-bold text-info">95%</h3>
+                                <p class="small text-muted">دقت تحلیل</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="/api/quiz/start/" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-play me-2"></i>
+                        شروع تست
+                    </a>
+                    <a href="#features" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>
+                        بیشتر بدانید
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="hero-image text-center bounce-in">
+                <div class="personality-wheel">
+                    <svg width="400" height="400" viewBox="0 0 400 400" class="personality-svg">
+                        <!-- MBTI Personality Wheel -->
+                        <circle cx="200" cy="200" r="180" fill="none" stroke="url(#gradient1)" stroke-width="3"/>
+                        <circle cx="200" cy="200" r="140" fill="none" stroke="url(#gradient2)" stroke-width="2"/>
+                        <circle cx="200" cy="200" r="100" fill="none" stroke="url(#gradient3)" stroke-width="2"/>
+                        <circle cx="200" cy="200" r="60" fill="url(#centerGradient)"/>
+                        
+                        <!-- Gradient Definitions -->
+                        <defs>
+                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="centerGradient">
+                                <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9" />
+                                <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0.3" />
+                            </radialGradient>
+                        </defs>
+                        
+                        <!-- Personality Type Labels -->
+                        <text x="200" y="40" text-anchor="middle" class="personality-label">تحلیلگر</text>
+                        <text x="360" y="210" text-anchor="middle" class="personality-label">دیپلمات</text>
+                        <text x="200" y="380" text-anchor="middle" class="personality-label">نگهبان</text>
+                        <text x="40" y="210" text-anchor="middle" class="personality-label">کاوشگر</text>
+                        
+                        <!-- Center Icon -->
+                        <text x="200" y="210" text-anchor="middle" class="center-icon">🧠</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">چرا تست MBTI ما؟</h2>
+        <p class="lead text-muted">ویژگی‌های منحصر به فرد سیستم تحلیل شخصیت ما</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-microscope fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">تحلیل علمی</h5>
+                    <p class="card-text text-muted">
+                        بر اساس آخرین تحقیقات روان‌شناسی و استانداردهای بین‌المللی MBTI
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-chart-line fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title">نمودارهای تعاملی</h5>
+                    <p class="card-text text-muted">
+                        مشاهده نتایج با نمودارهای زیبا و قابل تعامل برای درک بهتر
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-share-alt fa-3x text-info"></i>
+                    </div>
+                    <h5 class="card-title">اشتراک‌گذاری آسان</h5>
+                    <p class="card-text text-muted">
+                        به راحتی نتایج خود را در شبکه‌های اجتماعی به اشتراک بگذارید
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-mobile-alt fa-3x text-warning"></i>
+                    </div>
+                    <h5 class="card-title">طراحی واکنش‌گرا</h5>
+                    <p class="card-text text-muted">
+                        تجربه یکسان در تمامی دستگاه‌ها - موبایل، تبلت و دسکتاپ
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-lock fa-3x text-danger"></i>
+                    </div>
+                    <h5 class="card-title">امنیت بالا</h5>
+                    <p class="card-text text-muted">
+                        حفاظت کامل از اطلاعات شخصی شما با بالاترین استانداردهای امنیتی
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-clock fa-3x text-secondary"></i>
+                    </div>
+                    <h5 class="card-title">سریع و دقیق</h5>
+                    <p class="card-text text-muted">
+                        تنها در 5 دقیقه نتایج کاملاً دقیق و تحلیل جامع دریافت کنید
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Personality Types Section -->
+<section class="personality-types-section py-5 mt-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">16 نوع شخصیت MBTI</h2>
+        <p class="lead text-muted">هر کدام از این شخصیت‌ها ویژگی‌های منحصر به فردی دارند</p>
+    </div>
+    
+    <div class="row g-3">
+        <!-- Analysts -->
+        <div class="col-12 mb-4">
+            <h4 class="text-primary mb-3">
+                <i class="fas fa-brain me-2"></i>
+                تحلیلگران (NT)
+            </h4>
+            <div class="row g-3">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-primary">INTJ</h6>
+                            <p class="card-text small">معمار</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-primary">INTP</h6>
+                            <p class="card-text small">متفکر</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-primary">ENTJ</h6>
+                            <p class="card-text small">فرمانده</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-primary">ENTP</h6>
+                            <p class="card-text small">بحث‌کننده</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Diplomats -->
+        <div class="col-12 mb-4">
+            <h4 class="text-success mb-3">
+                <i class="fas fa-heart me-2"></i>
+                دیپلمات‌ها (NF)
+            </h4>
+            <div class="row g-3">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-success">INFJ</h6>
+                            <p class="card-text small">وکیل</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-success">INFP</h6>
+                            <p class="card-text small">میانجی</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-success">ENFJ</h6>
+                            <p class="card-text small">قهرمان</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-success">ENFP</h6>
+                            <p class="card-text small">فعال</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sentinels -->
+        <div class="col-12 mb-4">
+            <h4 class="text-info mb-3">
+                <i class="fas fa-shield-alt me-2"></i>
+                نگهبان‌ها (SJ)
+            </h4>
+            <div class="row g-3">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-info">ISTJ</h6>
+                            <p class="card-text small">لجستیک</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-info">ISFJ</h6>
+                            <p class="card-text small">مدافع</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-info">ESTJ</h6>
+                            <p class="card-text small">اجرایی</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-info">ESFJ</h6>
+                            <p class="card-text small">کنسول</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Explorers -->
+        <div class="col-12 mb-4">
+            <h4 class="text-warning mb-3">
+                <i class="fas fa-compass me-2"></i>
+                کاوشگران (SP)
+            </h4>
+            <div class="row g-3">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-warning">ISTP</h6>
+                            <p class="card-text small">مجازی</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-warning">ISFP</h6>
+                            <p class="card-text small">ماجراجو</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-warning">ESTP</h6>
+                            <p class="card-text small">کارآفرین</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card personality-type-card">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-warning">ESFP</h6>
+                            <p class="card-text small">سرگرم‌کننده</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <div class="card cta-card">
+                <div class="card-body p-5">
+                    <h2 class="display-6 fw-bold mb-4">آماده کشف شخصیت خود هستید؟</h2>
+                    <p class="lead mb-4 text-muted">
+                        تنها چند دقیقه وقت بگذارید و شخصیت واقعی خود را کشف کنید
+                    </p>
+                    <a href="/api/quiz/start/" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket me-2"></i>
+                        شروع تست رایگان
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .text-gradient {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .hero-section {
+        padding-top: 100px;
+    }
+    
+    .personality-wheel {
+        position: relative;
+        animation: rotate 20s linear infinite;
+    }
+    
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .personality-svg {
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    }
+    
+    .personality-label {
+        font-size: 14px;
+        font-weight: 600;
+        fill: #64748b;
+    }
+    
+    .center-icon {
+        font-size: 24px;
+    }
+    
+    .feature-card {
+        transition: all 0.3s ease;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+        transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+    
+    .personality-type-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+    
+    .personality-type-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-color);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .cta-card {
+        background: var(--gradient-primary);
+        color: white;
+        border: none;
+    }
+    
+    .cta-card .text-muted {
+        color: rgba(255, 255, 255, 0.8) !important;
+    }
+    
+    .stat-item h3 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add intersection observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('slide-up');
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all feature cards
+    document.querySelectorAll('.feature-card, .personality-type-card').forEach(card => {
+        observer.observe(card);
+    });
+    
+    // Add click handlers for personality type cards
+    document.querySelectorAll('.personality-type-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const personalityType = this.querySelector('.card-title').textContent;
+            // You can add navigation to personality type details here
+            console.log('Clicked on personality type:', personalityType);
+        });
+    });
+</script>
+{% endblock %}

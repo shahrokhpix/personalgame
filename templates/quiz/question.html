@@ -1,0 +1,574 @@
+{% extends 'base.html' %}
+
+{% block title %}سوال {{ current_question_number }} - تست شخصیت‌شناسی MBTI{% endblock %}
+
+{% block content %}
+<div class="quiz-question-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Progress Header -->
+            <div class="card progress-card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-tasks me-2"></i>
+                            پیشرفت تست
+                        </h5>
+                        <span class="badge bg-primary fs-6">
+                            {{ current_question_number }} از {{ total_questions }}
+                        </span>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress mb-2" style="height: 15px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" 
+                             style="width: {{ progress_percentage }}%"
+                             aria-valuenow="{{ progress_percentage }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">{{ progress_percentage }}% تکمیل شده</small>
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>
+                            زمان تقریبی باقی‌مانده: {{ estimated_time_left }} دقیقه
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="card question-card">
+                <div class="card-header text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-question-circle me-2"></i>
+                        سوال {{ current_question_number }}
+                    </h3>
+                </div>
+                
+                <div class="card-body p-5">
+                    <!-- Question Text -->
+                    <div class="question-content text-center mb-5">
+                        <h4 class="question-text mb-4">
+                            {{ question.text }}
+                        </h4>
+                        
+                        {% if question.description %}
+                        <p class="question-description text-muted">
+                            {{ question.description }}
+                        </p>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Answer Options -->
+                    <form id="questionForm" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="question_id" value="{{ question.id }}">
+                        <input type="hidden" name="session_id" value="{{ session_id }}">
+                        
+                        <div class="answers-container">
+                            {% for answer in question.answers.all %}
+                            <div class="answer-option mb-3">
+                                <input type="radio" 
+                                       class="btn-check" 
+                                       name="answer_id" 
+                                       id="answer{{ answer.id }}" 
+                                       value="{{ answer.id }}"
+                                       autocomplete="off">
+                                <label class="btn btn-outline-primary answer-btn w-100 p-4" 
+                                       for="answer{{ answer.id }}">
+                                    <div class="d-flex align-items-center">
+                                        <div class="answer-icon me-3">
+                                            <i class="fas fa-circle-dot"></i>
+                                        </div>
+                                        <div class="answer-content text-start flex-grow-1">
+                                            <div class="answer-text">{{ answer.text }}</div>
+                                            {% if answer.description %}
+                                            <small class="answer-description text-muted">
+                                                {{ answer.description }}
+                                            </small>
+                                            {% endif %}
+                                        </div>
+                                        <div class="answer-score ms-auto">
+                                            <span class="badge bg-light text-dark">
+                                                {{ forloop.counter }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <!-- Navigation Buttons -->
+                        <div class="question-navigation mt-5">
+                            <div class="row">
+                                <div class="col-6">
+                                    {% if current_question_number > 1 %}
+                                    <a href="javascript:void(0)" 
+                                       class="btn btn-outline-secondary btn-lg w-100" 
+                                       id="prevBtn">
+                                        <i class="fas fa-arrow-right me-2"></i>
+                                        سوال قبل
+                                    </a>
+                                    {% endif %}
+                                </div>
+                                <div class="col-6">
+                                    <button type="submit" 
+                                            class="btn btn-primary btn-lg w-100" 
+                                            id="nextBtn" 
+                                            disabled>
+                                        {% if current_question_number == total_questions %}
+                                            <i class="fas fa-flag-checkered me-2"></i>
+                                            مشاهده نتایج
+                                        {% else %}
+                                            سوال بعد
+                                            <i class="fas fa-arrow-left ms-2"></i>
+                                        {% endif %}
+                                        
+                                        <div class="btn-loading d-none">
+                                            <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                                            در حال پردازش...
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Question Tips -->
+            <div class="card tips-card mt-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <h6 class="text-warning mb-2">نکته مهم:</h6>
+                            <p class="mb-0 text-muted">
+                                اولین پاسخی که به ذهنتان می‌رسد را انتخاب کنید. زیاد فکر نکنید و صادقانه پاسخ دهید.
+                                هیچ پاسخ درست یا غلطی وجود ندارد.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card stats-card mt-4">
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <div class="stat-item">
+                                <i class="fas fa-check-circle text-success fa-lg mb-2"></i>
+                                <div class="stat-number">{{ answered_questions }}</div>
+                                <div class="stat-label">پاسخ داده شده</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="stat-item">
+                                <i class="fas fa-clock text-info fa-lg mb-2"></i>
+                                <div class="stat-number">{{ elapsed_time }}</div>
+                                <div class="stat-label">زمان سپری شده</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="stat-item">
+                                <i class="fas fa-hourglass-half text-warning fa-lg mb-2"></i>
+                                <div class="stat-number">{{ remaining_questions }}</div>
+                                <div class="stat-label">باقی‌مانده</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="stat-item">
+                                <i class="fas fa-percentage text-primary fa-lg mb-2"></i>
+                                <div class="stat-number">{{ accuracy_score }}%</div>
+                                <div class="stat-label">دقت پاسخ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                    تأیید انتخاب
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>آیا از انتخاب خود مطمئن هستید؟</p>
+                <div class="selected-answer-preview p-3 bg-light rounded">
+                    <strong>پاسخ انتخابی:</strong>
+                    <div id="selectedAnswerText" class="mt-2"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>
+                    تغییر پاسخ
+                </button>
+                <button type="button" class="btn btn-primary" id="confirmAnswer">
+                    <i class="fas fa-check me-2"></i>
+                    تأیید و ادامه
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .quiz-question-container {
+        padding-top: 100px;
+        padding-bottom: 50px;
+    }
+    
+    .progress-card {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+        border: none;
+        box-shadow: var(--shadow-md);
+    }
+    
+    .question-card {
+        border: none;
+        box-shadow: var(--shadow-xl);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+    }
+    
+    .question-card .card-header {
+        background: var(--gradient-primary);
+        color: white;
+        border-bottom: none;
+    }
+    
+    .question-text {
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--dark-color);
+    }
+    
+    .question-description {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    
+    .answer-option {
+        transition: all 0.3s ease;
+    }
+    
+    .answer-btn {
+        border: 2px solid #e2e8f0;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        text-align: right;
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .answer-btn:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .btn-check:checked + .answer-btn {
+        background: var(--gradient-primary);
+        border-color: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .btn-check:checked + .answer-btn .answer-icon {
+        color: white;
+    }
+    
+    .btn-check:checked + .answer-btn .answer-description {
+        color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .btn-check:checked + .answer-btn .badge {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: white !important;
+    }
+    
+    .answer-text {
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+    }
+    
+    .answer-description {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    
+    .answer-icon {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+        transition: all 0.3s ease;
+    }
+    
+    .question-navigation .btn {
+        border-radius: 12px;
+        font-weight: 600;
+        min-height: 60px;
+    }
+    
+    .tips-card, .stats-card {
+        border: none;
+        box-shadow: var(--shadow-md);
+        background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .tips-card {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(239, 68, 68, 0.05) 100%);
+        border-right: 4px solid var(--warning-color);
+    }
+    
+    .stat-item {
+        padding: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-item:hover {
+        transform: translateY(-3px);
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark-color);
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--muted-color);
+        font-weight: 500;
+    }
+    
+    .btn-loading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+    }
+    
+    .modal-content {
+        border: none;
+        border-radius: 20px;
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .modal-header {
+        background: var(--gradient-primary);
+        color: white;
+        border-radius: 20px 20px 0 0;
+    }
+    
+    .selected-answer-preview {
+        border-right: 4px solid var(--primary-color);
+    }
+    
+    /* Animation for question transition */
+    .question-card {
+        animation: slideInUp 0.6s ease-out;
+    }
+    
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .question-text {
+            font-size: 1.2rem;
+        }
+        
+        .answer-btn {
+            min-height: 70px;
+            padding: 1rem !important;
+        }
+        
+        .answer-text {
+            font-size: 1rem;
+        }
+        
+        .question-navigation .btn {
+            min-height: 50px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('questionForm');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const answerInputs = document.querySelectorAll('input[name="answer_id"]');
+        const confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+        const confirmBtn = document.getElementById('confirmAnswer');
+        const selectedAnswerText = document.getElementById('selectedAnswerText');
+        
+        let selectedAnswer = null;
+        
+        // Enable next button when answer is selected
+        answerInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                nextBtn.disabled = false;
+                selectedAnswer = this;
+                
+                // Add visual feedback
+                document.querySelectorAll('.answer-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                this.nextElementSibling.classList.add('selected');
+            });
+        });
+        
+        // Handle form submission with confirmation
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedAnswer) {
+                alert('لطفاً یکی از گزینه‌ها را انتخاب کنید');
+                return;
+            }
+            
+            // Show selected answer in modal
+            const selectedLabel = selectedAnswer.nextElementSibling;
+            const answerText = selectedLabel.querySelector('.answer-text').textContent;
+            selectedAnswerText.textContent = answerText;
+            
+            // Show confirmation modal
+            confirmModal.show();
+        });
+        
+        // Handle answer confirmation
+        confirmBtn.addEventListener('click', function() {
+            confirmModal.hide();
+            submitAnswer();
+        });
+        
+        // Handle previous button
+        if (prevBtn) {
+            prevBtn.addEventListener('click', function() {
+                const currentQuestion = {{ current_question_number }};
+                if (currentQuestion > 1) {
+                    window.location.href = `/api/quiz/question/${currentQuestion - 1}/`;
+                }
+            });
+        }
+        
+        function submitAnswer() {
+            // Show loading state
+            nextBtn.disabled = true;
+            const btnText = nextBtn.innerHTML;
+            nextBtn.innerHTML = '';
+            nextBtn.querySelector('.btn-loading').classList.remove('d-none');
+            
+            // Submit form data
+            const formData = new FormData(form);
+            
+            fetch(form.action || window.location.href, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    if (data.next_question_url) {
+                        window.location.href = data.next_question_url;
+                    } else if (data.results_url) {
+                        window.location.href = data.results_url;
+                    }
+                } else {
+                    alert('خطا در ثبت پاسخ. لطفاً دوباره تلاش کنید.');
+                    nextBtn.disabled = false;
+                    nextBtn.innerHTML = btnText;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.');
+                nextBtn.disabled = false;
+                nextBtn.innerHTML = btnText;
+            });
+        }
+        
+        // Auto-save progress (optional)
+        let autoSaveTimer;
+        answerInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                clearTimeout(autoSaveTimer);
+                autoSaveTimer = setTimeout(() => {
+                    // Auto-save selected answer
+                    const formData = new FormData();
+                    formData.append('question_id', document.querySelector('[name="question_id"]').value);
+                    formData.append('answer_id', this.value);
+                    formData.append('auto_save', 'true');
+                    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+                    
+                    fetch('/api/quiz/auto-save/', {
+                        method: 'POST',
+                        body: formData
+                    });
+                }, 2000);
+            });
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !nextBtn.disabled) {
+                form.dispatchEvent(new Event('submit'));
+            } else if (e.key === 'ArrowLeft' && prevBtn) {
+                prevBtn.click();
+            } else if (e.key >= '1' && e.key <= '9') {
+                const index = parseInt(e.key) - 1;
+                if (answerInputs[index]) {
+                    answerInputs[index].checked = true;
+                    answerInputs[index].dispatchEvent(new Event('change'));
+                }
+            }
+        });
+        
+        // Add progress animation
+        const progressBar = document.querySelector('.progress-bar');
+        setTimeout(() => {
+            progressBar.style.width = '{{ progress_percentage }}%';
+        }, 500);
+    });
+</script>
+{% endblock %}

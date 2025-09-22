@@ -1,0 +1,832 @@
+{% extends 'base.html' %}
+
+{% block title %}نتایج تست شخصیت‌شناسی - {{ result.personality_type.name }}{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <!-- Hero Section -->
+    <div class="results-hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="hero-content text-center">
+                        <div class="personality-badge mb-4">
+                            <div class="personality-icon">
+                                <i class="fas fa-user-circle fa-4x"></i>
+                            </div>
+                            <h1 class="personality-title">{{ result.personality_type.name }}</h1>
+                            <p class="personality-subtitle">{{ result.personality_type.description }}</p>
+                        </div>
+                        
+                        <div class="completion-stats">
+                            <div class="row text-center">
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card">
+                                        <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
+                                        <div class="stat-number">{{ result.total_questions }}</div>
+                                        <div class="stat-label">سوال پاسخ داده شده</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card">
+                                        <i class="fas fa-clock text-info fa-2x mb-2"></i>
+                                        <div class="stat-number">{{ result.completion_time }}</div>
+                                        <div class="stat-label">زمان تکمیل</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card">
+                                        <i class="fas fa-percentage text-warning fa-2x mb-2"></i>
+                                        <div class="stat-number">{{ result.accuracy_score }}%</div>
+                                        <div class="stat-label">دقت پاسخ‌ها</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card">
+                                        <i class="fas fa-star text-primary fa-2x mb-2"></i>
+                                        <div class="stat-number">{{ result.confidence_level }}%</div>
+                                        <div class="stat-label">سطح اطمینان</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Results Content -->
+    <div class="container mt-5">
+        <div class="row">
+            <!-- Personality Analysis -->
+            <div class="col-lg-8">
+                <!-- Personality Overview -->
+                <div class="card results-card mb-4">
+                    <div class="card-header">
+                        <h3 class="mb-0">
+                            <i class="fas fa-brain me-2"></i>
+                            تحلیل شخصیت شما
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="personality-overview">
+                            <div class="personality-description mb-4">
+                                <h4>{{ result.personality_type.name }}</h4>
+                                <p class="lead">{{ result.personality_type.detailed_description }}</p>
+                            </div>
+                            
+                            <!-- Trait Scores Chart -->
+                            <div class="trait-scores mb-4">
+                                <h5 class="mb-3">نمودار ویژگی‌های شخصیتی</h5>
+                                <canvas id="traitChart" width="400" height="200"></canvas>
+                            </div>
+                            
+                            <!-- Detailed Analysis -->
+                            <div class="detailed-analysis">
+                                <h5 class="mb-3">تحلیل تفصیلی</h5>
+                                <div class="analysis-content">
+                                    {{ result.detailed_analysis|safe }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strengths & Weaknesses -->
+                <div class="card results-card mb-4">
+                    <div class="card-header">
+                        <h3 class="mb-0">
+                            <i class="fas fa-balance-scale me-2"></i>
+                            نقاط قوت و ضعف
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="strengths-section">
+                                    <h5 class="text-success mb-3">
+                                        <i class="fas fa-thumbs-up me-2"></i>
+                                        نقاط قوت
+                                    </h5>
+                                    <ul class="strengths-list">
+                                        {% for strength in result.personality_type.strengths %}
+                                        <li class="strength-item">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            {{ strength }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="weaknesses-section">
+                                    <h5 class="text-warning mb-3">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        نقاط قابل بهبود
+                                    </h5>
+                                    <ul class="weaknesses-list">
+                                        {% for weakness in result.personality_type.weaknesses %}
+                                        <li class="weakness-item">
+                                            <i class="fas fa-arrow-up text-warning me-2"></i>
+                                            {{ weakness }}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Recommendations -->
+                <div class="card results-card mb-4">
+                    <div class="card-header">
+                        <h3 class="mb-0">
+                            <i class="fas fa-briefcase me-2"></i>
+                            پیشنهادات شغلی
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="career-recommendations">
+                            <p class="mb-4">بر اساس نوع شخصیت شما، این مشاغل برای شما مناسب هستند:</p>
+                            
+                            <div class="row">
+                                {% for career in result.personality_type.recommended_careers %}
+                                <div class="col-md-6 mb-3">
+                                    <div class="career-item">
+                                        <div class="career-icon">
+                                            <i class="fas fa-{{ career.icon }} fa-2x"></i>
+                                        </div>
+                                        <div class="career-content">
+                                            <h6 class="career-title">{{ career.title }}</h6>
+                                            <p class="career-description">{{ career.description }}</p>
+                                            <div class="career-match">
+                                                <span class="badge bg-success">{{ career.match_percentage }}% تطبیق</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relationship Compatibility -->
+                <div class="card results-card mb-4">
+                    <div class="card-header">
+                        <h3 class="mb-0">
+                            <i class="fas fa-heart me-2"></i>
+                            سازگاری در روابط
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="compatibility-section">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 class="text-success mb-3">بیشترین سازگاری</h5>
+                                    <div class="compatibility-list">
+                                        {% for compatible in result.personality_type.most_compatible %}
+                                        <div class="compatibility-item high-compatibility">
+                                            <div class="compatibility-badge">
+                                                <span class="personality-code">{{ compatible.code }}</span>
+                                            </div>
+                                            <div class="compatibility-info">
+                                                <h6>{{ compatible.name }}</h6>
+                                                <p class="text-muted">{{ compatible.reason }}</p>
+                                            </div>
+                                            <div class="compatibility-score">
+                                                <span class="badge bg-success">{{ compatible.score }}%</span>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="text-warning mb-3">کمترین سازگاری</h5>
+                                    <div class="compatibility-list">
+                                        {% for incompatible in result.personality_type.least_compatible %}
+                                        <div class="compatibility-item low-compatibility">
+                                            <div class="compatibility-badge">
+                                                <span class="personality-code">{{ incompatible.code }}</span>
+                                            </div>
+                                            <div class="compatibility-info">
+                                                <h6>{{ incompatible.name }}</h6>
+                                                <p class="text-muted">{{ incompatible.reason }}</p>
+                                            </div>
+                                            <div class="compatibility-score">
+                                                <span class="badge bg-warning">{{ incompatible.score }}%</span>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Quick Actions -->
+                <div class="card sidebar-card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-share-alt me-2"></i>
+                            اشتراک‌گذاری نتایج
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="share-buttons">
+                            <button class="btn btn-primary btn-share w-100 mb-2" data-platform="telegram">
+                                <i class="fab fa-telegram me-2"></i>
+                                اشتراک در تلگرام
+                            </button>
+                            <button class="btn btn-info btn-share w-100 mb-2" data-platform="twitter">
+                                <i class="fab fa-twitter me-2"></i>
+                                اشتراک در توییتر
+                            </button>
+                            <button class="btn btn-success btn-share w-100 mb-2" data-platform="whatsapp">
+                                <i class="fab fa-whatsapp me-2"></i>
+                                اشتراک در واتساپ
+                            </button>
+                            <button class="btn btn-secondary btn-share w-100 mb-2" id="copyLink">
+                                <i class="fas fa-link me-2"></i>
+                                کپی لینک
+                            </button>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="download-options">
+                            <h6 class="mb-3">دانلود نتایج</h6>
+                            <button class="btn btn-outline-primary w-100 mb-2" id="downloadPDF">
+                                <i class="fas fa-file-pdf me-2"></i>
+                                دانلود PDF
+                            </button>
+                            <button class="btn btn-outline-success w-100" id="downloadImage">
+                                <i class="fas fa-image me-2"></i>
+                                دانلود تصویر
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Personality Types -->
+                <div class="card sidebar-card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-users me-2"></i>
+                            انواع شخصیت مرتبط
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="related-types">
+                            {% for related in result.personality_type.related_types %}
+                            <div class="related-type-item mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="related-type-badge me-3">
+                                        {{ related.code }}
+                                    </div>
+                                    <div class="related-type-info flex-grow-1">
+                                        <h6 class="mb-1">{{ related.name }}</h6>
+                                        <small class="text-muted">{{ related.similarity }}% شباهت</small>
+                                    </div>
+                                    <a href="{{ related.url }}" class="btn btn-sm btn-outline-primary">
+                                        مشاهده
+                                    </a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Again -->
+                <div class="card sidebar-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-redo-alt fa-3x text-primary mb-3"></i>
+                        <h5>تست مجدد</h5>
+                        <p class="text-muted mb-3">
+                            آیا می‌خواهید تست را دوباره انجام دهید؟
+                        </p>
+                        <a href="{% url 'quiz:start' %}" class="btn btn-primary w-100">
+                            <i class="fas fa-play me-2"></i>
+                            شروع تست جدید
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Insights Modal -->
+    <div class="modal fade" id="insightsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        بینش‌های تفصیلی
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="insights-content">
+                        <!-- Content will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .results-container {
+        padding-top: 80px;
+    }
+    
+    .results-hero {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 4rem 0;
+        margin-bottom: 2rem;
+    }
+    
+    .personality-badge {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .personality-icon {
+        margin-bottom: 1rem;
+    }
+    
+    .personality-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .personality-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+    
+    .completion-stats {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 2rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0.5rem 0;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+    
+    .results-card, .sidebar-card {
+        border: none;
+        box-shadow: var(--shadow-lg);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .results-card .card-header, .sidebar-card .card-header {
+        background: var(--gradient-primary);
+        color: white;
+        border-bottom: none;
+        padding: 1.5rem;
+    }
+    
+    .trait-scores {
+        background: rgba(99, 102, 241, 0.05);
+        border-radius: 10px;
+        padding: 1.5rem;
+    }
+    
+    .strengths-list, .weaknesses-list {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .strength-item, .weakness-item {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .strength-item:hover, .weakness-item:hover {
+        background: rgba(0, 0, 0, 0.02);
+        padding-right: 1rem;
+    }
+    
+    .career-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background: rgba(99, 102, 241, 0.05);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .career-item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .career-icon {
+        margin-left: 1rem;
+        color: var(--primary-color);
+    }
+    
+    .career-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+    
+    .career-description {
+        font-size: 0.9rem;
+        color: var(--muted-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .compatibility-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .high-compatibility {
+        background: rgba(34, 197, 94, 0.1);
+        border-right: 4px solid var(--success-color);
+    }
+    
+    .low-compatibility {
+        background: rgba(245, 158, 11, 0.1);
+        border-right: 4px solid var(--warning-color);
+    }
+    
+    .compatibility-badge {
+        margin-left: 1rem;
+    }
+    
+    .personality-code {
+        display: inline-block;
+        background: var(--primary-color);
+        color: white;
+        padding: 0.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    
+    .compatibility-info h6 {
+        margin-bottom: 0.25rem;
+        font-weight: 600;
+    }
+    
+    .compatibility-score {
+        margin-right: auto;
+    }
+    
+    .btn-share {
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-share:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .related-type-badge {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 0.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        min-width: 50px;
+        text-align: center;
+    }
+    
+    .related-type-info h6 {
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    /* Chart styling */
+    #traitChart {
+        max-height: 300px;
+    }
+    
+    /* Animation */
+    .results-card {
+        animation: fadeInUp 0.6s ease-out;
+    }
+    
+    .sidebar-card {
+        animation: fadeInRight 0.6s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .personality-title {
+            font-size: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+        }
+        
+        .career-item {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .career-icon {
+            margin: 0 0 1rem 0;
+        }
+        
+        .compatibility-item {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .compatibility-badge {
+            margin: 0 0 1rem 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize trait chart
+        initTraitChart();
+        
+        // Handle share buttons
+        initShareButtons();
+        
+        // Handle download buttons
+        initDownloadButtons();
+        
+        // Handle copy link
+        initCopyLink();
+        
+        // Add scroll animations
+        initScrollAnimations();
+    });
+    
+    function initTraitChart() {
+        const ctx = document.getElementById('traitChart').getContext('2d');
+        
+        const traitData = {
+            labels: [
+                'درون‌گرایی/برون‌گرایی',
+                'حسی/شهودی', 
+                'فکری/احساسی',
+                'قضاوتی/ادراکی'
+            ],
+            datasets: [{
+                label: 'امتیاز شما',
+                data: [
+                    {{ result.extraversion_score }},
+                    {{ result.sensing_score }},
+                    {{ result.thinking_score }},
+                    {{ result.judging_score }}
+                ],
+                backgroundColor: [
+                    'rgba(99, 102, 241, 0.2)',
+                    'rgba(34, 197, 94, 0.2)',
+                    'rgba(245, 158, 11, 0.2)',
+                    'rgba(239, 68, 68, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(99, 102, 241, 1)',
+                    'rgba(34, 197, 94, 1)',
+                    'rgba(245, 158, 11, 1)',
+                    'rgba(239, 68, 68, 1)'
+                ],
+                borderWidth: 2,
+                pointBackgroundColor: [
+                    'rgba(99, 102, 241, 1)',
+                    'rgba(34, 197, 94, 1)',
+                    'rgba(245, 158, 11, 1)',
+                    'rgba(239, 68, 68, 1)'
+                ],
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 6
+            }]
+        };
+        
+        new Chart(ctx, {
+            type: 'radar',
+            data: traitData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            font: {
+                                family: 'Vazir'
+                            }
+                        },
+                        pointLabels: {
+                            font: {
+                                family: 'Vazir',
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    function initShareButtons() {
+        const shareButtons = document.querySelectorAll('.btn-share');
+        const resultUrl = window.location.href;
+        const resultTitle = 'نتیجه تست شخصیت‌شناسی من: {{ result.personality_type.name }}';
+        const resultText = 'من تست شخصیت‌شناسی MBTI را انجام دادم و نتیجه‌ام {{ result.personality_type.name }} بود!';
+        
+        shareButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const platform = this.dataset.platform;
+                let shareUrl = '';
+                
+                switch(platform) {
+                    case 'telegram':
+                        shareUrl = `https://t.me/share/url?url=${encodeURIComponent(resultUrl)}&text=${encodeURIComponent(resultText)}`;
+                        break;
+                    case 'twitter':
+                        shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(resultUrl)}&text=${encodeURIComponent(resultText)}`;
+                        break;
+                    case 'whatsapp':
+                        shareUrl = `https://wa.me/?text=${encodeURIComponent(resultText + ' ' + resultUrl)}`;
+                        break;
+                }
+                
+                if (shareUrl) {
+                    window.open(shareUrl, '_blank', 'width=600,height=400');
+                }
+            });
+        });
+    }
+    
+    function initDownloadButtons() {
+        const downloadPDF = document.getElementById('downloadPDF');
+        const downloadImage = document.getElementById('downloadImage');
+        
+        downloadPDF.addEventListener('click', function() {
+            // Show loading state
+            this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>در حال تولید PDF...';
+            this.disabled = true;
+            
+            // Generate PDF
+            fetch('/api/results/{{ result.id }}/export/pdf/', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+            .then(response => response.blob())
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'personality-test-result.pdf';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                // Reset button
+                this.innerHTML = '<i class="fas fa-file-pdf me-2"></i>دانلود PDF';
+                this.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('خطا در تولید PDF');
+                this.innerHTML = '<i class="fas fa-file-pdf me-2"></i>دانلود PDF';
+                this.disabled = false;
+            });
+        });
+        
+        downloadImage.addEventListener('click', function() {
+            // Show loading state
+            this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>در حال تولید تصویر...';
+            this.disabled = true;
+            
+            // Generate image using html2canvas
+            html2canvas(document.querySelector('.results-hero')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'personality-test-result.png';
+                link.href = canvas.toDataURL();
+                link.click();
+                
+                // Reset button
+                this.innerHTML = '<i class="fas fa-image me-2"></i>دانلود تصویر';
+                this.disabled = false;
+            });
+        });
+    }
+    
+    function initCopyLink() {
+        const copyButton = document.getElementById('copyLink');
+        
+        copyButton.addEventListener('click', function() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                // Show success feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check me-2"></i>کپی شد!';
+                this.classList.remove('btn-secondary');
+                this.classList.add('btn-success');
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-secondary');
+                }, 2000);
+            });
+        });
+    }
+    
+    function initScrollAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.results-card, .sidebar-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    }
+</script>
+{% endblock %}

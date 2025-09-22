@@ -1,0 +1,735 @@
+[{
+  "users": [
+    {
+      "user_id": "u001",
+      "phone_number": "+989123456789",
+      "instagram_id": null,
+      "anon_token": "anon_abc123def456",
+      "num_games_played": 2,
+      "registration_date": "2025-09-20",
+      "last_played": "2025-09-21"
+    },
+    {
+      "user_id": "u002",
+      "phone_number": null,
+      "instagram_id": "@sara_designer",
+      "anon_token": "anon_xyz789uvw012",
+      "num_games_played": 0,
+      "registration_date": "2025-09-22",
+      "last_played": null
+    }
+  ],
+  "user_game_history": [
+    {
+      "user_id": "u001",
+      "game_id": "g001",
+      "questions_asked": ["q001", "q005", "q012", "q018", "q025", "q031", "q039", "q044", "q052", "q061"],
+      "trait_scores": {
+        "extraversion": 7,
+        "openness": 8,
+        "conscientiousness": 6,
+        "agreeableness": 5,
+        "neuroticism": 3,
+        "creativity": 9,
+        "leadership": 7,
+        "empathy": 4,
+        "analytical": 8,
+        "adventure": 6
+      },
+      "result_character": "رهبر خلاق",
+      "play_date": "2025-09-21"
+    }
+  ]
+}
+,
+{
+  "questions": [
+    {
+      "question_id": "q001",
+      "text": "در یک مهمانی، شما معمولاً:",
+      "options": [
+        {"id": "a", "text": "با همه صحبت می‌کنم و مرکز توجه هستم", "traits": {"extraversion": 3, "leadership": 2}},
+        {"id": "b", "text": "با چند نفر خاص وقت می‌گذرانم", "traits": {"agreeableness": 2, "empathy": 2}},
+        {"id": "c", "text": "ترجیح می‌دهم زود برگردم", "traits": {"neuroticism": 2, "conscientiousness": 1}},
+        {"id": "d", "text": "نقش میزبان را بر عهده می‌گیرم", "traits": {"extraversion": 2, "leadership": 3}}
+      ],
+      "category": "social",
+      "difficulty": 1
+    },
+    {
+      "question_id": "q002",
+      "text": "وقتی با مشکل جدیدی مواجه می‌شوید:",
+      "options": [
+        {"id": "a", "text": "فوراً شروع به حل آن می‌کنم", "traits": {"conscientiousness": 3, "leadership": 2}},
+        {"id": "b", "text": "ابتدا تحلیل کاملی انجام می‌دهم", "traits": {"analytical": 3, "conscientiousness": 2}},
+        {"id": "c", "text": "از دیگران کمک می‌خواهم", "traits": {"agreeableness": 2, "empathy": 2}},
+        {"id": "d", "text": "راه حل خلاقانه‌ای پیدا می‌کنم", "traits": {"creativity": 3, "openness": 2}}
+      ],
+      "category": "problem_solving",
+      "difficulty": 2
+    },
+    {
+      "question_id": "q003",
+      "text": "در تعطیلات ترجیح می‌دهید:",
+      "options": [
+        {"id": "a", "text": "به مکان‌های جدید و ناشناخته سفر کنم", "traits": {"adventure": 3, "openness": 2}},
+        {"id": "b", "text": "در خانه استراحت کنم", "traits": {"conscientiousness": 2, "neuroticism": -1}},
+        {"id": "c", "text": "با دوستان وقت بگذرانم", "traits": {"extraversion": 2, "agreeableness": 2}},
+        {"id": "d", "text": "فعالیت‌های هنری انجام دهم", "traits": {"creativity": 3, "openness": 2}}
+      ],
+      "category": "lifestyle",
+      "difficulty": 1
+    },
+    {
+      "question_id": "q004",
+      "text": "در گروه‌های کاری معمولاً:",
+      "options": [
+        {"id": "a", "text": "رهبری گروه را بر عهده می‌گیرم", "traits": {"leadership": 3, "extraversion": 2}},
+        {"id": "b", "text": "ایده‌های خلاقانه ارائه می‌دهم", "traits": {"creativity": 3, "openness": 2}},
+        {"id": "c", "text": "کارهای تخصصی انجام می‌دهم", "traits": {"analytical": 2, "conscientiousness": 2}},
+        {"id": "d", "text": "به هماهنگی گروه کمک می‌کنم", "traits": {"agreeableness": 3, "empathy": 2}}
+      ],
+      "category": "work",
+      "difficulty": 2
+    },
+    {
+      "question_id": "q005",
+      "text": "وقتی کسی ناراحت است:",
+      "options": [
+        {"id": "a", "text": "سعی می‌کنم حالش را بهتر کنم", "traits": {"empathy": 3, "agreeableness": 2}},
+        {"id": "b", "text": "راه حل منطقی پیشنهاد می‌دهم", "traits": {"analytical": 2, "conscientiousness": 2}},
+        {"id": "c", "text": "فضا را عوض می‌کنم", "traits": {"leadership": 2, "extraversion": 1}},
+        {"id": "d", "text": "فقط گوش می‌دهم", "traits": {"empathy": 2, "agreeableness": 3}}
+      ],
+      "category": "emotional",
+      "difficulty": 2
+    },
+    {
+      "question_id": "q006",
+      "text": "در انتخاب فیلم ترجیح می‌دهید:",
+      "options": [
+        {"id": "a", "text": "فیلم‌های اکشن و ماجراجویی", "traits": {"adventure": 2, "extraversion": 2}},
+        {"id": "b", "text": "فیلم‌های درام و عاطفی", "traits": {"empathy": 2, "agreeableness": 2}},
+        {"id": "c", "text": "فیلم‌های علمی-تخیلی", "traits": {"analytical": 2, "openness": 2}},
+        {"id": "d", "text": "فیلم‌های هنری و مستقل", "traits": {"creativity": 3, "openness": 2}}
+      ],
+      "category": "entertainment",
+      "difficulty": 1
+    },
+    {
+      "question_id": "q007",
+      "text": "در مورد برنامه‌ریزی:",
+      "options": [
+        {"id": "a", "text": "همه چیز را از قبل برنامه‌ریزی می‌کنم", "traits": {"conscientiousness": 3, "analytical": 2}},
+        {"id": "b", "text": "برنامه کلی دارم اما انعطاف‌پذیرم", "traits": {"openness": 2, "agreeableness": 2}},
+        {"id": "c", "text": "ترجیح می‌دهم خودجوش عمل کنم", "traits": {"adventure": 2, "creativity": 2}},
+        {"id": "d", "text": "بر اساس شرایط تصمیم می‌گیرم", "traits": {"analytical": 2, "openness": 2}}
+      ],
+      "category": "planning",
+      "difficulty": 2
+    },
+    {
+      "question_id": "q008",
+      "text": "در مواجهه با نقد:",
+      "options": [
+        {"id": "a", "text": "آن را به عنوان فرصت یادگیری می‌بینم", "traits": {"openness": 3, "conscientiousness": 2}},
+        {"id": "b", "text": "دفاع از نظرم می‌کنم", "traits": {"leadership": 2, "neuroticism": 1}},
+        {"id": "c", "text": "ناراحت می‌شوم", "traits": {"neuroticism": 3, "empathy": 1}},
+        {"id": "d", "text": "تحلیل می‌کنم که درست است یا نه", "traits": {"analytical": 3, "conscientiousness": 2}}
+      ],
+      "category": "emotional",
+      "difficulty": 2
+    },
+    {
+      "question_id": "q009",
+      "text": "محیط کاری ایده‌آل شما:",
+      "options": [
+        {"id": "a", "text": "محیطی پویا و پر از چالش", "traits": {"adventure": 2, "leadership": 2}},
+        {"id": "b", "text": "محیطی آرام و منظم", "traits": {"conscientiousness": 2, "neuroticism": -1}},
+        {"id": "c", "text": "محیطی خلاق و آزاد", "traits": {"creativity": 3, "openness": 2}},
+        {"id": "d", "text": "محیطی دوستانه و همکاری", "traits": {"agreeableness": 2, "empathy": 2}}
+      ],
+      "category": "work",
+      "difficulty": 1
+    },
+    {
+      "question_id": "q010",
+      "text": "در یادگیری مطالب جدید:",
+      "options": [
+        {"id": "a", "text": "روش‌های نوین و خلاقانه امتحان می‌کنم", "traits": {"creativity": 2, "openness": 3}},
+        {"id": "b", "text": "روش‌های آزموده شده استفاده می‌کنم", "traits": {"conscientiousness": 3, "analytical": 1}},
+        {"id": "c", "text": "از دیگران یاد می‌گیرم", "traits": {"agreeableness": 2, "empathy": 2}},
+        {"id": "d", "text": "تحقیق عمیق انجام می‌دهم", "traits": {"analytical": 3, "conscientiousness": 2}}
+      ],
+      "category": "learning",
+      "difficulty": 2
+    },
+    {
+      "question_id": "q011",
+      "text": "در تصمیم‌گیری‌های مهم:",
+      "options": [
+        {"id": "a", "text": "بر احساسات خود تکیه می‌کنم", "traits": {"empathy": 2, "neuroticism": 1}},
+        {"id": "b", "text": "تحلیل منطقی انجام می‌دهم", "traits": {"analytical": 3, "conscientiousness": 2}},
+        {"id": "c", "text": "با دیگران مشورت می‌کنم", "traits": {"agreeableness": 3, "empathy": 2}},
+        {"id": "d", "text": "سریع و قاطع تصمیم می‌گیرم", "traits": {"leadership": 3, "extraversion": 2}}
+      ],
+      "category": "decision_making",
+      "difficulty": 2
+    },
+    {
+      "question_id": "q012",
+      "text": "در رابطه با تغییر:",
+      "options": [
+        {"id": "a", "text": "خوشحال می‌شوم و آن را می‌پذیرم", "traits": {"openness": 3, "adventure": 2}},
+        {"id": "b", "text": "نگران می‌شوم اما سازگار می‌شوم", "traits": {"neuroticism": 2, "agreeableness": 2}},
+        {"id": "c", "text": "مقاومت می‌کنم", "traits": {"conscientiousness": 2, "neuroticism": 2}},
+        {"id": "d", "text": "آن را تحلیل می‌کنم", "traits": {"analytical": 3, "conscientiousness": 1}}
+      ],
+      "category": "change",
+      "difficulty": 2
+    }
+  ],
+  "question_rules": {
+    "num_questions_per_game": 10,
+    "unique_questions_per_user": true,
+    "max_repeat_after": 50,
+    "category_distribution": {
+      "social": 2,
+      "work": 2,
+      "emotional": 2,
+      "lifestyle": 2,
+      "learning": 1,
+      "decision_making": 1
+    }
+  }
+},
+{
+  "reference_characters": [
+    {
+      "character_id": "char001",
+      "name": "رهبر خلاق",
+      "traits": {
+        "extraversion": 8,
+        "openness": 9,
+        "conscientiousness": 7,
+        "agreeableness": 6,
+        "neuroticism": 3,
+        "creativity": 9,
+        "leadership": 9,
+        "empathy": 5,
+        "analytical": 7,
+        "adventure": 7
+      },
+      "description": "شما فردی پویا و خلاق هستید که دوست دارید پیشرو باشید. ایده‌های نو و راه‌حل‌های خلاقانه ارائه می‌دهید و دیگران را الهام می‌بخشید.",
+      "strengths": ["رهبری", "خلاقیت", "انگیزه‌بخشی", "نوآوری"],
+      "image_style": "dynamic leader with creative elements, vibrant colors, innovation symbols"
+    },
+    {
+      "character_id": "char002", 
+      "name": "تحلیل‌گر منطقی",
+      "traits": {
+        "extraversion": 4,
+        "openness": 7,
+        "conscientiousness": 9,
+        "agreeableness": 6,
+        "neuroticism": 2,
+        "creativity": 5,
+        "leadership": 6,
+        "empathy": 4,
+        "analytical": 10,
+        "adventure": 4
+      },
+      "description": "شما فردی دقیق و منظم هستید که بر تحلیل و منطق تکیه دارید. مشکلات را به صورت سیستماتیک حل می‌کنید و در برنامه‌ریزی استاد هستید.",
+      "strengths": ["تحلیل", "برنامه‌ریزی", "دقت", "منطق"],
+      "image_style": "analytical person with charts and data, organized workspace, cool colors"
+    },
+    {
+      "character_id": "char003",
+      "name": "مهربان حمایت‌گر", 
+      "traits": {
+        "extraversion": 6,
+        "openness": 6,
+        "conscientiousness": 7,
+        "agreeableness": 10,
+        "neuroticism": 3,
+        "creativity": 6,
+        "leadership": 5,
+        "empathy": 10,
+        "analytical": 5,
+        "adventure": 5
+      },
+      "description": "شما فردی مهربان و دلسوز هستید که همیشه به فکر دیگران هستید. روابط انسانی برای شما بسیار مهم است و دوست دارید به دیگران کمک کنید.",
+      "strengths": ["همدلی", "حمایت", "ارتباط", "مهربانی"],
+      "image_style": "warm supportive person helping others, soft colors, heart symbols, community"
+    },
+    {
+      "character_id": "char004",
+      "name": "ماجراجوی آزاد",
+      "traits": {
+        "extraversion": 8,
+        "openness": 10,
+        "conscientiousness": 4,
+        "agreeableness": 7,
+        "neuroticism": 4,
+        "creativity": 8,
+        "leadership": 6,
+        "empathy": 6,
+        "analytical": 4,
+        "adventure": 10
+      },
+      "description": "شما عاشق تجربه‌های جدید و ماجراجویی هستید. آزادی و کشف مجهولات برای شما بسیار مهم است و از یکنواختی فرار می‌کنید.",
+      "strengths": ["ماجراجویی", "انطباق", "انرژی", "کاوشگری"],
+      "image_style": "adventurous explorer with travel elements, nature, bright colors, freedom symbols"
+    },
+    {
+      "character_id": "char005",
+      "name": "هنرمند حساس",
+      "traits": {
+        "extraversion": 5,
+        "openness": 10,
+        "conscientiousness": 6,
+        "agreeableness": 8,
+        "neuroticism": 6,
+        "creativity": 10,
+        "leadership": 4,
+        "empathy": 8,
+        "analytical": 5,
+        "adventure": 7
+      },
+      "description": "شما روح هنری و حساسی دارید. زیبایی و هنر در زندگی شما جایگاه ویژه‌ای دارد و دوست دارید احساسات خود را بروز دهید.",
+      "strengths": ["هنر", "حساسیت", "زیبایی‌شناسی", "ابراز احساسات"],
+      "image_style": "artistic sensitive person with art supplies, colorful palette, creative chaos"
+    },
+    {
+      "character_id": "char006",
+      "name": "سازمان‌دهنده کارآمد",
+      "traits": {
+        "extraversion": 6,
+        "openness": 5,
+        "conscientiousness": 10,
+        "agreeableness": 7,
+        "neuroticism": 2,
+        "creativity": 4,
+        "leadership": 8,
+        "empathy": 6,
+        "analytical": 8,
+        "adventure": 3
+      },
+      "description": "شما فردی منظم و مسئولیت‌پذیر هستید که در سازماندهی و مدیریت استعداد دارید. نظم و ترتیب برای شما اهمیت بالایی دارد.",
+      "strengths": ["سازماندهی", "مسئولیت‌پذیری", "مدیریت", "نظم"],
+      "image_style": "organized efficient person with clean workspace, calendars, structured environment"
+    }
+  ]
+},
+{
+  "game_rules": {
+    "scoring_system": {
+      "trait_calculation": "weighted_sum",
+      "answer_weights": {
+        "option_a": 1.0,
+        "option_b": 1.0, 
+        "option_c": 1.0,
+        "option_d": 1.0
+      },
+      "normalization": "min_max_scaling",
+      "similarity_method": "cosine_similarity"
+    },
+    "question_selection": {
+      "total_questions": 10,
+      "category_balance": true,
+      "difficulty_progression": "easy_to_hard",
+      "uniqueness_rule": "max_repeat_after_50_games"
+    },
+    "character_matching": {
+      "method": "highest_similarity_score",
+      "minimum_threshold": 0.6,
+      "tie_breaking": "random_selection"
+    }
+  },
+  "workflow_steps": [
+    {
+      "step": 1,
+      "action": "user_authentication", 
+      "description": "شناسایی کاربر با phone/instagram و تولید anon_token"
+    },
+    {
+      "step": 2,
+      "action": "question_selection",
+      "description": "انتخاب 10 سوال یونیک بر اساس تاریخچه کاربر"
+    },
+    {
+      "step": 3,
+      "action": "game_execution",
+      "description": "ارائه سوال‌ها و دریافت پاسخ‌ها"
+    },
+    {
+      "step": 4, 
+      "action": "trait_calculation",
+      "description": "محاسبه trait vector بر اساس پاسخ‌های کاربر"
+    },
+    {
+      "step": 5,
+      "action": "character_matching",
+      "description": "پیدا کردن نزدیک‌ترین شخصیت مرجع"
+    },
+    {
+      "step": 6,
+      "action": "result_generation", 
+      "description": "تولید توضیح و prompt تصویر توسط LLM"
+    },
+    {
+      "step": 7,
+      "action": "output_formatting",
+      "description": "تشکیل JSON نهایی"
+    }
+  ]
+},
+{
+  "scoring_algorithms": {
+    "trait_calculation": {
+      "function_name": "calculate_trait_vector",
+      "description": "محاسبه trait vector کاربر بر اساس پاسخ‌ها",
+      "input_format": {
+        "user_answers": [
+          {"question_id": "q001", "selected_option": "a"},
+          {"question_id": "q002", "selected_option": "d"}
+        ],
+        "questions_db": "reference to questions database"
+      },
+      "algorithm_steps": [
+        {
+          "step": 1,
+          "action": "initialize_trait_scores",
+          "traits": {
+            "extraversion": 0,
+            "openness": 0,
+            "conscientiousness": 0,
+            "agreeableness": 0,
+            "neuroticism": 0,
+            "creativity": 0,
+            "leadership": 0,
+            "empathy": 0,
+            "analytical": 0,
+            "adventure": 0
+          }
+        },
+        {
+          "step": 2,
+          "action": "accumulate_scores",
+          "logic": "for each answer, find question and selected option, add traits scores to trait_scores"
+        },
+        {
+          "step": 3,
+          "action": "normalize_scores",
+          "formula": "max(0, min(10, (trait_score / max_possible_score) * 10))",
+          "max_possible_score": "number_of_questions * 3"
+        }
+      ],
+      "output_format": {
+        "extraversion": "float (0-10)",
+        "openness": "float (0-10)",
+        "conscientiousness": "float (0-10)",
+        "agreeableness": "float (0-10)",
+        "neuroticism": "float (0-10)",
+        "creativity": "float (0-10)",
+        "leadership": "float (0-10)",
+        "empathy": "float (0-10)",
+        "analytical": "float (0-10)",
+        "adventure": "float (0-10)"
+      }
+    },
+    "character_matching": {
+      "function_name": "find_best_matching_character",
+      "description": "پیدا کردن بهترین تطابق شخصیت",
+      "input_format": {
+        "user_traits": {
+          "extraversion": 8.0,
+          "openness": 7.0,
+          "conscientiousness": 6.0,
+          "agreeableness": 5.0,
+          "neuroticism": 3.0,
+          "creativity": 9.0,
+          "leadership": 8.0,
+          "empathy": 4.0,
+          "analytical": 6.0,
+          "adventure": 7.0
+        },
+        "reference_characters": "array of character objects"
+      },
+      "algorithm_steps": [
+        {
+          "step": 1,
+          "action": "initialize_variables",
+          "variables": {
+            "best_match": null,
+            "highest_similarity": 0
+          }
+        },
+        {
+          "step": 2,
+          "action": "iterate_characters",
+          "logic": "for each character in reference_characters"
+        },
+        {
+          "step": 3,
+          "action": "calculate_similarity",
+          "method": "cosine_similarity",
+          "formula": "dot_product(user_traits, character_traits) / (magnitude(user_traits) * magnitude(character_traits))"
+        },
+        {
+          "step": 4,
+          "action": "update_best_match",
+          "condition": "if similarity > highest_similarity"
+        }
+      ],
+      "similarity_methods": {
+        "cosine_similarity": {
+          "formula": "∑(A[i] * B[i]) / (√∑(A[i]²) * √∑(B[i]²))",
+          "range": "0 to 1",
+          "description": "محاسبه شباهت بین دو بردار"
+        },
+        "euclidean_distance": {
+          "formula": "√∑(A[i] - B[i])²",
+          "range": "0 to infinity",
+          "note": "lower is better"
+        },
+        "manhattan_distance": {
+          "formula": "∑|A[i] - B[i]|",
+          "range": "0 to infinity",
+          "note": "lower is better"
+        }
+      },
+      "output_format": {
+        "best_match": "character object",
+        "similarity_score": "float (0-1)"
+      }
+    },
+    "helper_functions": {
+      "get_question_by_id": {
+        "description": "پیدا کردن سوال بر اساس question_id",
+        "input": "question_id (string)",
+        "output": "question object",
+        "logic": "search questions_db where question_id matches"
+      },
+      "get_option_by_id": {
+        "description": "پیدا کردن گزینه انتخاب شده در سوال",
+        "input": {
+          "option_id": "string (a, b, c, d)",
+          "question": "question object"
+        },
+        "output": "option object with traits",
+        "logic": "find option in question.options where id matches option_id"
+      },
+      "calculate_cosine_similarity": {
+        "description": "محاسبه cosine similarity بین دو dict",
+        "input": {
+          "vector1": "dict of traits",
+          "vector2": "dict of traits"
+        },
+        "algorithm": [
+          "extract common keys",
+          "calculate dot product",
+          "calculate magnitudes", 
+          "return dot_product / (magnitude1 * magnitude2)"
+        ],
+        "output": "float (0-1)"
+      }
+    }
+  },
+  "scoring_examples": {
+    "example_calculation": {
+      "user_answers": [
+        {"question_id": "q001", "selected_option": "a"},
+        {"question_id": "q002", "selected_option": "d"}
+      ],
+      "step_by_step": [
+        {
+          "step": "q001 option a",
+          "traits_added": {"extraversion": 3, "leadership": 2},
+          "running_total": {"extraversion": 3, "leadership": 2, "others": 0}
+        },
+        {
+          "step": "q002 option d", 
+          "traits_added": {"creativity": 3, "openness": 2},
+          "running_total": {"extraversion": 3, "leadership": 2, "creativity": 3, "openness": 2, "others": 0}
+        },
+        {
+          "step": "normalization",
+          "max_possible": 6,
+          "normalized_scores": {
+            "extraversion": 5.0,
+            "leadership": 3.33,
+            "creativity": 5.0,
+            "openness": 3.33,
+            "others": 0.0
+          }
+        }
+      ]
+    },
+    "similarity_example": {
+      "user_traits": {"extraversion": 8, "creativity": 9, "leadership": 7},
+      "character_traits": {"extraversion": 8, "creativity": 9, "leadership": 9},
+      "cosine_calculation": {
+        "dot_product": "(8*8) + (9*9) + (7*9) = 64 + 81 + 63 = 208",
+        "magnitude_user": "√(64 + 81 + 49) = √194 = 13.93",
+        "magnitude_char": "√(64 + 81 + 81) = √226 = 15.03",
+        "similarity": "208 / (13.93 * 15.03) = 0.994"
+      }
+    }
+  },
+  "validation_rules": {
+    "trait_scores_validation": {
+      "range_check": "all values between 0 and 10",
+      "sum_check": "total should be reasonable based on number of questions",
+      "type_check": "all values should be float or int"
+    },
+    "similarity_validation": {
+      "range_check": "similarity score between 0 and 1",
+      "threshold": "minimum 0.6 for valid match",
+      "fallback": "if no character meets threshold, select highest score"
+    }
+  }
+},
+{
+  "endpoints": {
+    "POST /register": {
+      "description": "ثبت‌نام کاربر جدید",
+      "input": {
+        "phone_number": "+989123456789",
+        "instagram_id": "@username"
+      },
+      "output": {
+        "success": true,
+        "anon_token": "anon_abc123def456",
+        "user_id": "u001"
+      }
+    },
+    "POST /login": {
+      "description": "ورود کاربر موجود",
+      "input": {
+        "phone_number": "+989123456789",
+        "instagram_id": "@username"
+      },
+      "output": {
+        "success": true,
+        "anon_token": "anon_abc123def456",
+        "num_games_played": 2
+      }
+    },
+    "GET /questions": {
+      "description": "دریافت سوال‌های بازی",
+      "headers": {
+        "Authorization": "Bearer anon_abc123def456"
+      },
+      "output": {
+        "questions": [
+          {
+            "question_id": "q001",
+            "text": "در یک مهمانی، شما معمولاً:",
+            "options": [
+              {"id": "a", "text": "با همه صحبت می‌کنم"},
+              {"id": "b", "text": "با چند نفر خاص وقت می‌گذرانم"},
+              {"id": "c", "text": "ترجیح می‌دهم زود برگردم"},
+              {"id": "d", "text": "نقش میزبان را بر عهده می‌گیرم"}
+            ]
+          }
+        ]
+      }
+    },
+    "POST /submit_answers": {
+      "description": "ارسال پاسخ‌های کاربر",
+      "headers": {
+        "Authorization": "Bearer anon_abc123def456"
+      },
+      "input": {
+        "answers": [
+          {"question_id": "q001", "selected_option": "a"},
+          {"question_id": "q002", "selected_option": "d"}
+        ]
+      },
+      "output": {
+        "success": true,
+        "game_id": "g003"
+      }
+    },
+    "GET /result": {
+      "description": "دریافت نتیجه شخصیت‌شناسی",
+      "headers": {
+        "Authorization": "Bearer anon_abc123def456"
+      },
+      "params": {
+        "game_id": "g003"
+      },
+      "output": {
+        "personality_result": {
+          "character_name": "رهبر خلاق",
+          "traits": ["خلاقیت", "رهبری", "نوآوری"],
+          "description": "شما فردی پویا و خلاق هستید...",
+          "image_prompt": "dynamic creative leader with innovation symbols..."
+        }
+      }
+    }
+  }
+},
+{
+  "llm_prompts": {
+    "explanation_prompt": "بر اساس نتیجه شخصیت‌شناسی که '{character_name}' است و trait های کاربر: {user_traits}، یک توضیح جذاب و شخصی‌سازی شده در 3-4 جمله بنویس که کاربر احساس کند واقعاً شناخته شده است. از کلمات انگیزشی و مثبت استفاده کن.",
+    
+    "image_prompt_template": "Create an Instagram story image for personality result '{character_name}'. Style: {image_style}. Include Persian text overlay with the character name. Make it vibrant, engaging, and suitable for social media sharing. Focus on: {key_traits}. Color scheme should be modern and eye-catching.",
+    
+    "result_validation": "آیا این نتیجه منطقی است؟ کاربر با traits {user_traits} به شخصیت {character_name} با traits {character_traits} تشخیص داده شده است. similarity score: {similarity_score}"
+  }
+},
+{
+  "game_session": {
+    "user_id": "u001",
+    "game_id": "g003", 
+    "timestamp": "2025-09-22T10:30:00Z",
+    "questions": [
+      {
+        "question_id": "q001",
+        "text": "در یک مهمانی، شما معمولاً:",
+        "options": [
+          {"id": "a", "text": "با همه صحبت می‌کنم و مرکز توجه هستم"},
+          {"id": "b", "text": "با چند نفر خاص وقت می‌گذرانم"},
+          {"id": "c", "text": "ترجیح می‌دهم زود برگردم"},
+          {"id": "d", "text": "نقش میزبان را بر عهده می‌گیرم"}
+        ]
+      }
+    ],
+    "user_answers": [
+      {"question_id": "q001", "selected_option": "a"},
+      {"question_id": "q002", "selected_option": "d"}
+    ],
+    "calculated_traits": {
+      "extraversion": 8,
+      "openness": 7,
+      "conscientiousness": 6,
+      "agreeableness": 5,
+      "neuroticism": 3,
+      "creativity": 9,
+      "leadership": 8,
+      "empathy": 4,
+      "analytical": 6,
+      "adventure": 7
+    },
+    "personality_result": {
+      "character_id": "char001",
+      "character_name": "رهبر خلاق",
+      "similarity_score": 0.87,
+      "matched_traits": ["خلاقیت", "رهبری", "برون‌گرایی", "ماجراجویی"],
+      "description": "شما فردی پویا و خلاق هستید که دوست دارید پیشرو باشید و دیگران را الهام بخشید. ایده‌های نوآورانه شما و توانایی رهبری‌تان باعث می‌شود در گروه‌ها متمایز باشید و تغییرات مثبتی ایجاد کنید.",
+      "strengths": ["رهبری", "خلاقیت", "انگیزه‌بخشی", "نوآوری"],
+      "image_prompt": "Dynamic creative leader with innovation symbols, vibrant colors including blue and orange, Persian text 'رهبر خلاق', modern Instagram story layout, inspirational energy, lightbulb and leadership icons, professional yet approachable feel"
+    },
+    "metadata": {
+      "processing_time": "2.3s",
+      "confidence_score": 0.87,
+      "game_completion_status": "completed"
+    }
+  }
+}
+
+
+
+]
