@@ -1,0 +1,103 @@
+Watching for file changes with StatReloader
+C:\Users\shahr\Desktop\game\personality_game\settings.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /
+"GET /?ide_webview_request_time=1758517514259 HTTP/1.1" 404 2665
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 2680
+C:\Users\shahr\Desktop\game\personality_game\urls.py changed, reloading.
+Watching for file changes with StatReloader
+Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\shahr\Desktop\game\personality_game\views.py", line 7, in home
+    return render(request, 'home.html')
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: home.html
+"GET /?ide_webview_request_time=1758517598107 HTTP/1.1" 500 92486
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 2836
+Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\shahr\Desktop\game\personality_game\views.py", line 7, in home
+    return render(request, 'home.html')
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\shahr\Desktop\game\env\lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: home.html
+"GET /?ide_webview_request_time=1758517598107 HTTP/1.1" 500 92751
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 2836
+C:\Users\shahr\Desktop\game\personality_game\settings.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\shahr\Desktop\game\personality_game\urls.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /?ide_webview_request_time=1758517668785 HTTP/1.1" 200 36690
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+"GET /api/quiz/start/ HTTP/1.1" 200 31321
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+Not Found: /api/quiz/question/1/
+"GET /api/quiz/question/1/ HTTP/1.1" 404 6287
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+C:\Users\shahr\Desktop\game\quiz\urls.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\shahr\Desktop\game\quiz\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\shahr\Desktop\game\quiz\views.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /?ide_webview_request_time=1758517817115 HTTP/1.1" 200 36690
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+Not Found: /api/quiz/question/1/
+"GET /api/quiz/question/1/?ide_webview_request_time=1758517822131 HTTP/1.1" 404 6631
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+Not Found: /api/quiz/question/1/
+"GET /api/quiz/question/1/?ide_webview_request_time=1758517822131 HTTP/1.1" 404 6631
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+Not Found: /api/quiz/question/1/
+"GET /api/quiz/question/1/?ide_webview_request_time=1758517822131 HTTP/1.1" 404 6631
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+"GET /?ide_webview_request_time=1758517817115 HTTP/1.1" 200 36690
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+"GET /api/quiz/start/ HTTP/1.1" 200 31321
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+Not Found: /api/quiz/question/1/
+"GET /api/quiz/question/1/ HTTP/1.1" 404 6592
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+Not Found: /api/quiz/question/1/
+"GET /api/quiz/question/1/ HTTP/1.1" 404 6592
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
+C:\Users\shahr\Desktop\game\quiz\urls.py changed, reloading.
+Watching for file changes with StatReloader
+Bad Request: /api/quiz/question/1/
+"GET /api/quiz/question/1/?ide_webview_request_time=1758518350153 HTTP/1.1" 400 162
+Not Found: /@vite/client
+"GET /@vite/client HTTP/1.1" 404 3006
